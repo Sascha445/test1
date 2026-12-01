@@ -111,4 +111,19 @@ public class ProjectTests : IClassFixture<CustomWebApplicationFactory>
         //assert
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
+
+    //admin mag ook aanmaken: 201
+    [Fact]
+    public async Task PostProject_AlsAdmin_Geeft201()
+    {
+        //arrange: ingelogd als Admin, met een ander e-mailadres dan de Editor-test
+        var client = await LoginAlsAsync("admin1@test.nl", Roles.Admin);
+        var nieuwProject = new { titel = "Adminproject", beschrijving = "B", categorie = "Test", gitHubUrl = "https://github.com/test", datum = DateTime.UtcNow };
+
+        //act
+        var response = await client.PostAsJsonAsync("/projecten", nieuwProject);
+
+        //assert
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+    }
 }
