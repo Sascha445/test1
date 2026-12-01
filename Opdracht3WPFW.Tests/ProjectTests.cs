@@ -175,4 +175,33 @@ public class ProjectTests : IClassFixture<CustomWebApplicationFactory>
         var opgehaald = await client.GetAsync($"/projecten/{id}");
         Assert.Equal(HttpStatusCode.NotFound, opgehaald.StatusCode);
     }
+
+    //bestaand id: 200
+    [Fact]
+    public async Task GetProjectById_BestaandId_Geeft200()
+    {
+        //arrange: een project aanmaken als Editor
+        var client = await LoginAlsAsync("getEditor1@test.nl", Roles.Editor);
+        var id = await MaakProjectAsync(client);
+
+        //act
+        var response = await client.GetAsync($"/projecten/{id}");
+
+        //assert
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    //onbekend id: 404
+    [Fact]
+    public async Task GetProjectById_OnbekendId_Geeft404()
+    {
+        //arrange
+        var client = _factory.CreateClient();
+
+        //act
+        var response = await client.GetAsync("/projecten/99999");
+
+        //assert
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
 }
