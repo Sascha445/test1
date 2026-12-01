@@ -81,4 +81,34 @@ public class ProjectTests : IClassFixture<CustomWebApplicationFactory>
         //assert
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }
+
+    //anoniem: geen login, dus 401
+    [Fact]
+    public async Task PostProject_Anoniem_Geeft401()
+    {
+        //arrange: client zonder login
+        var client = _factory.CreateClient();
+        var nieuwProject = new { titel = "Testproject", beschrijving = "B", categorie = "Test", gitHubUrl = "https://github.com/test", datum = DateTime.UtcNow };
+
+        //act
+        var response = await client.PostAsJsonAsync("/projecten", nieuwProject);
+
+        //assert
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    //ingelogd als Gast, zonder Editor- of Admin-rol: 403
+    [Fact]
+    public async Task PostProject_AlsGast_Geeft403()
+    {
+        //arrange: ingelogd, maar alleen rol Gast
+        var client = await LoginAlsAsync("gast1@test.nl", Roles.Gast);
+        var nieuwProject = new { titel = "Testproject", beschrijving = "B", categorie = "Test", gitHubUrl = "https://github.com/test", datum = DateTime.UtcNow };
+
+        //act
+        var response = await client.PostAsJsonAsync("/projecten", nieuwProject);
+
+        //assert
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
 }
