@@ -22,15 +22,15 @@ public static class BlogpostEndpoints
         {
             var created = await service.Create(dto);
             return Results.Created($"/blogposts/{created.Id}", created);
-        });
+        }).RequireAuthorization("EditorOrAdmin");
 
         group.MapPut("/{id}", async (int id, BlogpostUpdateDto dto, BlogpostService service) =>
         {
             var updated = await service.Update(id, dto);
             return updated == null ? Results.NotFound() : Results.Ok(updated);
-        });
+        }).RequireAuthorization("EditorOrAdmin");
 
         group.MapDelete("/{id}", async (int id, BlogpostService service) =>
-            await service.Delete(id) ? Results.NoContent() : Results.NotFound());
+            await service.Delete(id) ? Results.NoContent() : Results.NotFound()).RequireAuthorization("EditorOrAdmin");
     }
 }

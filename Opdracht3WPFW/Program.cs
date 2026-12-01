@@ -18,6 +18,11 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
 //registreert de autorisatieservices
 builder.Services.AddAuthorization();
 
+//policy: alleen ingelogde gebruikers met rol Editor of Admin mogen schrijven
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("EditorOrAdmin", policy => policy.RequireRole(Roles.Editor, Roles.Admin));
+
+
 builder.Services.AddScoped<ProjectService>();
 builder.Services.AddScoped<BlogpostService>();
 
