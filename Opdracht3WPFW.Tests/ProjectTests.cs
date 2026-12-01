@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Opdracht3WPFW.Auth;
 using Xunit;
 using Microsoft.Extensions.DependencyInjection;
+using System.Text.Json;
 
 namespace Opdracht3WPFW.Tests;
 
@@ -58,6 +59,17 @@ public class ProjectTests : IClassFixture<CustomWebApplicationFactory>
         loginResponse.EnsureSuccessStatusCode();
 
         return client;
+    }
+
+    //helper: maakt via de API een project aan als Editor en geeft het id terug
+    private async Task<int> MaakProjectAsync(HttpClient client)
+    {
+        var response = await client.PostAsJsonAsync("/projecten",
+            new { titel = "Origineel", beschrijving = "B", categorie = "Test", gitHubUrl = "https://github.com/test", datum = DateTime.UtcNow });
+        response.EnsureSuccessStatusCode();
+
+        var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+        return json.GetProperty("id").GetInt32();
     }
 
     //editor mag aanmaken: 201
@@ -125,5 +137,42 @@ public class ProjectTests : IClassFixture<CustomWebApplicationFactory>
 
         //assert
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+    }
+
+    //editor wijzigt een project: 200, en de nieuwe titel staat in de database
+    [Fact]
+    public async Task PutProject_AlsEditor_Geeft200EnWijzigtData()
+    {
+        //arrange
+        var client = await LoginAlsAsync("editor2@test.nl", Roles.Editor);
+        var id = await MaakProjectAsync(client);
+        var wijziging = new { titel = "Gewijzigd", beschrijving = "Nieuw", categorie = "Test", gitHubUrl = "https://github.com/test", datum = DateTime.UtcNow };
+
+        //act
+        var response = await client.PutAsJsonAsync($"/projecten/{id}", wijziging);
+
+        //assert: statuscode, en daarna het effect op de data
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var opgehaald = await client.GetFromJsonAsync<JsonElement>($"/projecten/{id}");
+        Assert.Equal("Gewijzigd", opgehaald.GetProperty("titel").GetString());
+    }
+
+    //editor verwijdert een project: 204, en daarna geeft GET 404
+    [Fact]
+    public async Task DeleteProject_AlsEditor_Geeft204EnVerwijdertData()
+    {
+        //arrange
+        var client = await LoginAlsAsync("editor3@test.nl", Roles.Editor);
+        var id = await MaakProjectAsync(client);
+
+        //act
+        var response = await client.DeleteAsync($"/projecten/{id}");
+
+        //assert: statuscode, en daarna een GET die 404 geeft
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+
+        var opgehaald = await client.GetAsync($"/projecten/{id}");
+        Assert.Equal(HttpStatusCode.NotFound, opgehaald.StatusCode);
     }
 }
