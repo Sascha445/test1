@@ -8,9 +8,12 @@ using Opdracht3WPFW.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
+//bij tests wordt SQL Server niet geregistreerd, zodat de test zijn eigen database gebruikt
+if (!builder.Environment.IsEnvironment("Testing"))
+{
+    builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+}
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();
@@ -73,3 +76,6 @@ app.MapBlogpostEndpoints();
 app.MapAuthEndpoints();
 
 app.Run();
+
+//maakt de Program-klasse zichtbaar voor het testproject
+public partial class Program { }

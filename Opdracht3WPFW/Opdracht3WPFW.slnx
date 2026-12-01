@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../Opdracht3WPFW.Tests/Opdracht3WPFW.Tests.csproj" />
   <Project Path="Opdracht3WPFW.csproj" />
 </Solution>
