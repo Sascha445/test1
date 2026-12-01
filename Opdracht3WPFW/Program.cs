@@ -15,6 +15,24 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();
 
+//zet de cookie-redirects om naar statuscodes, zodat de API 401/403 teruggeeft i.p.v. een redirect
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    //anoniem > 401
+    options.Events.OnRedirectToLogin = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        return Task.CompletedTask;
+    };
+
+    //ingelogd maar zonder de juiste rol > 403
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return Task.CompletedTask;
+    };
+});
+
 //registreert de autorisatieservices
 builder.Services.AddAuthorization();
 

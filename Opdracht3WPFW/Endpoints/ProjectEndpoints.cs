@@ -22,15 +22,15 @@ public static class ProjectEndpoints
         {
             var created = await service.Create(dto);
             return Results.Created($"/projecten/{created.Id}", created);
-        });
+        }).RequireAuthorization("EditorOrAdmin");
 
         group.MapPut("/{id}", async (int id, ProjectUpdateDto dto, ProjectService service) =>
         {
             var updated = await service.Update(id, dto);
             return updated == null ? Results.NotFound() : Results.Ok(updated);
-        });
+        }).RequireAuthorization("EditorOrAdmin");
 
         group.MapDelete("/{id}", async (int id, ProjectService service) =>
-            await service.Delete(id) ? Results.NoContent() : Results.NotFound());
+            await service.Delete(id) ? Results.NoContent() : Results.NotFound()).RequireAuthorization("EditorOrAdmin");
     }
 }
