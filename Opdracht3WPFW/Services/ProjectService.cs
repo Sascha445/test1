@@ -8,7 +8,8 @@ namespace Opdracht3WPFW.Services;
 public class ProjectService
 {
     private readonly AppDbContext _db;
-    private readonly string GeheimeString; 
+    
+    //private readonly string GeheimeString; 
 
     public ProjectService(AppDbContext db)
     {
