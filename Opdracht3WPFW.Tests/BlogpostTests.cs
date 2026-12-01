@@ -166,4 +166,19 @@ public class BlogpostTests : IClassFixture<CustomWebApplicationFactory>
         var opgehaald = await client.GetAsync($"/blogposts/{id}");
         Assert.Equal(HttpStatusCode.NotFound, opgehaald.StatusCode);
     }
+
+    //bestaand id: 200
+    [Fact]
+    public async Task GetBlogpostById_BestaandId_Geeft200()
+    {
+        //arrange: een blogpost aanmaken als Editor
+        var client = await LoginAlsAsync("blogGetEditor1@test.nl", Roles.Editor);
+        var id = await MaakBlogpostAsync(client);
+
+        //act
+        var response = await client.GetAsync($"/blogposts/{id}");
+
+        //assert
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
 }
