@@ -46,7 +46,3 @@ Voor projecten (/projecten) en blogposts (/blogposts) zijn er dezelfde vijf endp
 - DELETE /projecten/{id} : een project verwijderen
 
 Voor blogposts vervang je /projecten door /blogposts. Als een ID niet bestaad dan krijg je een 404 Not Found.
-
-## Architectuurdiagram
-
-[INVULLEN: voeg hier het diagram toe]
