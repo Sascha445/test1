@@ -20,6 +20,7 @@ Open daarna `http://localhost:(POORT)/swagger`. De poort staat in de terminal.
 - Bij registratie krijgt een gebruiker de rol Gast (`POST /auth/register`).
 - Editor en Admin worden handmatig toegekend met `scripts/rol-toekennen.sql` in SSMS. Vul het e-mailadres en de rol in en voer het uit.
 - Log daarna opnieuw in (`POST /auth/login`), anders geldt de nieuwe rol nog niet.
+- Bij het opstarten worden de rollen Gast, Editor en Admin aangemaakt als ze nog niet bestaan.
 
 ## Voor Tests
 
