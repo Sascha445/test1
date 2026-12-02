@@ -18,7 +18,7 @@ if (!builder.Environment.IsEnvironment("Testing"))
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>();
 
-//zet de cookie-redirects om naar statuscodes, zodat de API 401/403 teruggeeft i.p.v. een redirect
+//zet de cookie-redirects om naar statuscodes zodat de API 401/403 stuurt
 builder.Services.ConfigureApplicationCookie(options =>
 {
     //anoniem > 401
