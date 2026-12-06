@@ -25,3 +25,31 @@ export async function getProjectById(id) {
 
     return response.json();
 }
+
+// Maakt een nieuw project aan. Alleen Editor of Admin mag dit; anders 401 of 403.
+export async function createProject(data) {
+    const response = await fetch('/api/projecten', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+    });
+    if (!response.ok) throw new Error(`Opslaan mislukt (status ${response.status})`);
+    return response.json();
+}
+
+// Wijzigt een bestaand project
+export async function updateProject(id, data) {
+    const response = await fetch(`/api/projecten/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+    });
+    if (!response.ok) throw new Error(`Wijzigen mislukt (status ${response.status})`);
+    return response.json();
+}
+
+// Verwijdert een project
+export async function deleteProject(id) {
+    const response = await fetch(`/api/projecten/${id}`, { method: 'DELETE' });
+    if (!response.ok) throw new Error(`Verwijderen mislukt (status ${response.status})`);
+}

@@ -5,6 +5,8 @@ import BlogpostsLijst from './components/BlogpostsLijst';
 import BlogpostDetail from './components/BlogpostDetail';
 import Aanmeldstatus from './components/Aanmeldstatus';
 
+import ProjectForm from './components/ProjectForm';
+
 export default function App() {
     return (
         <>
@@ -13,6 +15,8 @@ export default function App() {
             </nav>
 
             <Aanmeldstatus />
+
+            <ProjectForm onOpgeslagen={() => window.location.reload()} />
 
             <Routes>
                 <Route path="/projecten" element={<ProjectenLijst />} />
