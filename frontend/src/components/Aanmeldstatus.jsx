@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import Inloggen from './Inloggen';
+import Registreren from './Registreren';
 import { getMe, logout } from '../api/auth';
 
 export default function Aanmeldstatus() {
-    // null = niemand ingelogd, anders het object van /auth/me
     const [gebruiker, setGebruiker] = useState(null);
     const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState('');
+    // Welk formulier zichtbaar is wanneer niemand is ingelogd
+    const [toonRegistreren, setToonRegistreren] = useState(false);
 
-    // Bij het laden van de pagina (ook na verversen) vragen we de API wie er is ingelogd
     useEffect(() => {
         getMe()
             .then((data) => setGebruiker(data))
@@ -29,7 +30,21 @@ export default function Aanmeldstatus() {
     if (fout) return <p role="alert">Fout: {fout}</p>;
 
     if (!gebruiker) {
-        return <Inloggen onIngelogd={() => getMe().then(setGebruiker)} />;
+        return (
+            <div>
+                {toonRegistreren ? (
+                    <>
+                        <Registreren onGeregistreerd={() => setToonRegistreren(false)} />
+                        <button onClick={() => setToonRegistreren(false)}>Naar inloggen</button>
+                    </>
+                ) : (
+                    <>
+                        <Inloggen onIngelogd={() => getMe().then(setGebruiker)} />
+                        <button onClick={() => setToonRegistreren(true)}>Nog geen account? Registreren</button>
+                    </>
+                )}
+            </div>
+        );
     }
 
     return (
