@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { getProjecten } from '../api/projecten';
 
 export default function ProjectenLijst() {
-    // state: de data, de laadstatus en eventuele foutmelding
     const [projecten, setProjecten] = useState([]);
     const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState('');
 
-    // useEffect: haalt de data op zodra de component verschijnt
     useEffect(() => {
         getProjecten()
             .then((data) => setProjecten(data))
@@ -22,7 +21,9 @@ export default function ProjectenLijst() {
     return (
         <ul>
             {projecten.map((p) => (
-                <li key={p.id}>{p.titel}</li>
+                <li key={p.id}>
+                    <Link to={`/projecten/${p.id}`}>{p.titel}</Link>
+                </li>
             ))}
         </ul>
     );
