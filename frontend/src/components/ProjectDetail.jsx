@@ -1,0 +1,58 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { getProjectById } from '../api/projecten';
+
+export default function ProjectDetail() {
+    // Het id uit de URL, bijvoorbeeld 3 bij /projecten/3
+    const { id } = useParams();
+
+    const [project, setProject] = useState(null);
+    const [laden, setLaden] = useState(true);
+    const [fout, setFout] = useState('');
+    const [bestaat, setBestaat] = useState(true);
+
+    // Opnieuw ophalen zodra het id verandert, zodat het juiste project verschijnt
+    useEffect(() => {
+        let actief = true;
+        setLaden(true);
+        setFout('');
+
+        getProjectById(id)
+            .then((data) => {
+                if (!actief) return;
+                if (data === null) {
+                    setBestaat(false);
+                } else {
+                    setBestaat(true);
+                    setProject(data);
+                }
+            })
+            .catch((err) => {
+                if (actief) setFout(err.message);
+            })
+            .finally(() => {
+                if (actief) setLaden(false);
+            });
+
+        // Opruimen: een antwoord van een eerder verzoek negeren
+        return () => {
+            actief = false;
+        };
+    }, [id]);
+
+    if (laden) return <p>Project wordt geladen...</p>;
+    if (fout) return <p role="alert">Fout: {fout}</p>;
+    if (!bestaat) return <p>Dit project bestaat niet.</p>;
+
+    return (
+        <article>
+            <h1>{project.titel}</h1>
+            <p>{project.beschrijving}</p>
+            <p>Categorie: {project.categorie}</p>
+            <p>Datum: {new Date(project.datum).toLocaleDateString('nl-NL')}</p>
+            <p>
+                <a href={project.gitHubUrl}>GitHub</a>
+            </p>
+        </article>
+    );
+}

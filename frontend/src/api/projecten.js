@@ -9,3 +9,19 @@ export async function getProjecten() {
 
     return response.json();
 }
+
+// Haalt één project op via het id uit de URL
+export async function getProjectById(id) {
+    const response = await fetch(`/api/projecten/${id}`);
+
+    // 404 betekent dat het id niet bestaat; die melding tonen we apart in de component
+    if (response.status === 404) {
+        return null;
+    }
+
+    if (!response.ok) {
+        throw new Error(`Project kon niet worden geladen (status ${response.status})`);
+    }
+
+    return response.json();
+}
