@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getBlogposts } from '../api/blogposts';
+import BlogpostForm from './BlogpostForm';
 
 export default function BlogpostsLijst() {
     // state: de lijst, of er geladen wordt, en een eventuele foutmelding
