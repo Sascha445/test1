@@ -3,8 +3,7 @@ import ProjectenLijst from './components/ProjectenLijst';
 import ProjectDetail from './components/ProjectDetail';
 import BlogpostsLijst from './components/BlogpostsLijst';
 import BlogpostDetail from './components/BlogpostDetail';
-
-import Inloggen from './components/Inloggen';
+import Aanmeldstatus from './components/Aanmeldstatus';
 
 export default function App() {
     return (
@@ -13,7 +12,7 @@ export default function App() {
                 <Link to="/projecten">Projecten</Link> | <Link to="/blogposts">Blogposts</Link>
             </nav>
 
-            <Inloggen onIngelogd={() => alert('Ingelogd')} />
+            <Aanmeldstatus />
 
             <Routes>
                 <Route path="/projecten" element={<ProjectenLijst />} />
