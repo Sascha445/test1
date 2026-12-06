@@ -1,3 +1,5 @@
+import { fouttekst } from './fouten';
+
 // Haalt alle blogposts op via de Vite-proxy
 export async function getBlogposts() {
     const response = await fetch('/api/blogposts');
