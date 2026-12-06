@@ -1,8 +1,6 @@
 -- Kent een bestaande gebruiker de rol Editor of Admin toe.
--- Vervang het e-mailadres en de rolnaam (Editor of Admin) voordat je dit uitvoert.
--- Een nieuwe gebruiker maak je aan via POST /auth/register in Swagger.
 
-DECLARE @Email NVARCHAR(256) = 'gast@test.nl';
+DECLARE @Email NVARCHAR(256) = 'login3@test.nl';
 DECLARE @Rol NVARCHAR(256) = 'Editor';
 
 INSERT INTO AspNetUserRoles (UserId, RoleId)
