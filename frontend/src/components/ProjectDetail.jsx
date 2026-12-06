@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { getProjectById } from '../api/projecten';
+import ProjectVerwijderKnop from './ProjectVerwijderKnop';
 
 export default function ProjectDetail() {
     // Het id uit de URL, bijvoorbeeld 3 bij /projecten/3
     const { id } = useParams();
+    const navigate = useNavigate();
 
     const [project, setProject] = useState(null);
     const [laden, setLaden] = useState(true);
@@ -53,6 +55,7 @@ export default function ProjectDetail() {
             <p>
                 <a href={project.gitHubUrl}>GitHub</a>
             </p>
+            <ProjectVerwijderKnop id={project.id} onVerwijderd={() => navigate('/projecten')} />
         </article>
     );
 }
