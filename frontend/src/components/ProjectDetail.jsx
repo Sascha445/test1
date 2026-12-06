@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getProjectById } from '../api/projecten';
 import ProjectVerwijderKnop from './ProjectVerwijderKnop';
 import ProjectBewerkForm from './ProjectBewerkForm';
+import useKanSchrijven from '../api/useKanSchrijven';
 
 export default function ProjectDetail() {
     // Het id uit de URL, bijvoorbeeld 3 bij /projecten/3
@@ -15,6 +16,7 @@ export default function ProjectDetail() {
     const [bestaat, setBestaat] = useState(true);
 
     const [bewerken, setBewerken] = useState(false);
+    const kanSchrijven = useKanSchrijven();
 
     // Opnieuw ophalen zodra het id verandert, zodat het juiste project verschijnt
     useEffect(() => {
@@ -58,20 +60,21 @@ export default function ProjectDetail() {
             <p>
                 <a href={project.gitHubUrl}>GitHub</a>
             </p>
-            {bewerken ? (
-                <ProjectBewerkForm
-                    project={project}
-                    onOpgeslagen={() => {
-                        setBewerken(false);
-                        // Herlaad de projectgegevens zodat de nieuwe waarden zichtbaar zijn
-                        getProjectById(id).then(setProject);
-                    }}
-                />
-            ) : (
-                <>
-                    <button onClick={() => setBewerken(true)}>Bewerken</button>
-                    <ProjectVerwijderKnop id={project.id} onVerwijderd={() => navigate('/projecten')} />
-                </>
+            {kanSchrijven && (
+                bewerken ? (
+                    <ProjectBewerkForm
+                        project={project}
+                        onOpgeslagen={() => {
+                            setBewerken(false);
+                            getProjectById(id).then(setProject);
+                        }}
+                    />
+                ) : (
+                    <>
+                        <button onClick={() => setBewerken(true)}>Bewerken</button>
+                        <ProjectVerwijderKnop id={project.id} onVerwijderd={() => navigate('/projecten')} />
+                    </>
+                )
             )}
         </article>
     );

@@ -5,6 +5,8 @@ import { getMe, logout } from '../api/auth';
 
 import ProjectForm from './ProjectForm';
 
+import { isSchrijver as heeftSchrijfrechten } from '../api/rollen';
+
 export default function Aanmeldstatus() {
     const [gebruiker, setGebruiker] = useState(null);
     const [laden, setLaden] = useState(true);
@@ -13,6 +15,8 @@ export default function Aanmeldstatus() {
     const [toonRegistreren, setToonRegistreren] = useState(false);
 
     const isSchrijver = gebruiker?.rollen?.some((r) => r === 'Editor' || r === 'Admin');
+
+    const kanSchrijven = heeftSchrijfrechten(gebruiker);
 
     useEffect(() => {
         getMe()
