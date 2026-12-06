@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getBlogpostById } from '../api/blogposts';
 import BlogpostVerwijderKnop from './BlogpostVerwijderKnop';
 import BlogpostForm from './BlogpostForm';
+import useKanSchrijven from '../api/useKanSchrijven';
 
 export default function BlogpostDetail() {
     // Het id uit de URL, bijvoorbeeld 3 bij /blogposts/3
@@ -14,6 +15,7 @@ export default function BlogpostDetail() {
     const [fout, setFout] = useState('');
     const [bestaat, setBestaat] = useState(true);
     const [bewerken, setBewerken] = useState(false);
+    const kanSchrijven = useKanSchrijven();
 
     // Opnieuw laden als het id verandert. "actief" negeert antwoorden van eerdere verzoeken.
     useEffect(() => {
@@ -53,19 +55,21 @@ export default function BlogpostDetail() {
             <p>{blogpost.inhoud}</p>
             <p>Gepubliceerd: {new Date(blogpost.publicatiedatum).toLocaleDateString('nl-NL')}</p>
 
-            {bewerken ? (
-                <BlogpostForm
-                    blogpost={blogpost}
-                    onOpgeslagen={() => {
-                        setBewerken(false);
-                        getBlogpostById(id).then(setBlogpost);
-                    }}
-                />
-            ) : (
-                <>
-                    <button onClick={() => setBewerken(true)}>Bewerken</button>
-                    <BlogpostVerwijderKnop id={blogpost.id} onVerwijderd={() => navigate('/blogposts')} />
-                </>
+            {kanSchrijven && (
+                bewerken ? (
+                    <BlogpostForm
+                        blogpost={blogpost}
+                        onOpgeslagen={() => {
+                            setBewerken(false);
+                            getBlogpostById(id).then(setBlogpost);
+                        }}
+                    />
+                ) : (
+                    <>
+                        <button onClick={() => setBewerken(true)}>Bewerken</button>
+                        <BlogpostVerwijderKnop id={blogpost.id} onVerwijderd={() => navigate('/blogposts')} />
+                    </>
+                )
             )}
         </article>
     );
