@@ -1,4 +1,4 @@
-.// Haalt alle projecten op via de Vite-proxy (/api wordt doorgestuurd naar de backend)
+// Haalt alle projecten op via de Vite-proxy (/api wordt doorgestuurd naar de backend)
 export async function getProjecten() {
     const response = await fetch('/api/projecten');
 
