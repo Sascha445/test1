@@ -3,12 +3,16 @@ import Inloggen from './Inloggen';
 import Registreren from './Registreren';
 import { getMe, logout } from '../api/auth';
 
+import ProjectForm from './ProjectForm';
+
 export default function Aanmeldstatus() {
     const [gebruiker, setGebruiker] = useState(null);
     const [laden, setLaden] = useState(true);
     const [fout, setFout] = useState('');
     // Welk formulier zichtbaar is wanneer niemand is ingelogd
     const [toonRegistreren, setToonRegistreren] = useState(false);
+
+    const isSchrijver = gebruiker?.rollen?.some((r) => r === 'Editor' || r === 'Admin');
 
     useEffect(() => {
         getMe()
@@ -51,6 +55,9 @@ export default function Aanmeldstatus() {
         <div>
             <p>Ingelogd als {gebruiker.email}. Rollen: {gebruiker.rollen?.join(', ')}</p>
             <button onClick={handleUitloggen}>Uitloggen</button>
+
+            {/* Alleen Editor en Admin zien het schrijfformulier. De API controleert dit ook. */}
+            {isSchrijver && <ProjectForm onOpgeslagen={() => window.location.reload()} />}
         </div>
     );
 }
