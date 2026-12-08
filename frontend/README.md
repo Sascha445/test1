@@ -1,16 +1,43 @@
-# React + Vite
+# Opdracht 5: React-frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sascha Hartman, 25016873
 
-Currently, two official plugins are available:
+## Starten
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Start eerst de API, in de map `Opdracht3WPFW`:
 
-## React Compiler
+```
+dotnet run
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Start daarna de frontend, in de map `frontend`:
 
-## Expanding the Oxlint configuration
+```
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Open `http://localhost:5173`.
+
+## Hoe het werkt
+
+React vraagt gegevens op via `/api/...`. De Vite-proxy in `vite.config.js` stuurt dat door naar de API op `localhost:5281`.
+
+Editor en Admin worden handmatig toegekend met `scripts/rol-toekennen.sql`. Log daarna opnieuw in.
+
+## Build en tests
+
+```
+npm run build
+```
+
+In de map `Opdracht3WPFW`:
+
+```
+dotnet test
+```
+
+## Vóór deployment
+
+- Cookies: `SameSite` en `Secure` instellen.
+- CSRF: antiforgery-tokens overwegen.
