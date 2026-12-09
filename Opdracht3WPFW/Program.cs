@@ -52,6 +52,16 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+// Past migraties toe bij het opstarten, behalve in de testomgeving
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await db.Database.MigrateAsync();
+    }
+}
+
 //maak rollen als die er nog niet zijn (scoped zodat ze niet blijven hangen maar wel bij elkaar blijven)
 using (var scope = app.Services.CreateScope())
 {
