@@ -49,3 +49,18 @@ jobs:
         run: |
           docker build -t ghcr.io/sascha445/portfolio-frontend:${{ github.sha }} frontend
           docker push ghcr.io/sascha445/portfolio-frontend:${{ github.sha }}
+
+  deploy:
+    needs: images
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: API bijwerken
+        run: az containerapp update --name api --resource-group rg-portfolio --image ghcr.io/sascha445/portfolio-api:${{ github.sha }}
+
+      - name: Frontend bijwerken
+        run: az containerapp update --name web --resource-group rg-portfolio --image ghcr.io/sascha445/portfolio-frontend:${{ github.sha }}

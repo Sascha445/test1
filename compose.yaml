@@ -23,9 +23,12 @@ services:
         condition: service_healthy
 
   frontend:
-    build: ./frontend
+    build: ./frontend        
     ports:
-      - "8080:80"
+      - "8080:80"         
+    environment:
+      API_URL: http://api:8080
+      API_HOST: api
     depends_on:
       - api
 
